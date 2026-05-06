@@ -1,0 +1,16 @@
+@startuml
+package "Фитнес-клуб" {
+  
+  [Веб-интерфейс] as Web
+  [Мобильное приложение] as Mobile
+  [Сервер приложений] as Server
+  [База данных] as DB
+  [Платежный шлюз] as Payment
+  
+  Web --> Server : REST API
+  Mobile --> Server : REST API
+  Server --> DB : SQL
+  Server --> Payment : API
+  
+}
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+actor Клиент
+participant "Система" as System
+participant "Тренер" as Coach
+database "БД" as DB
+
+Клиент -> System: Запись на тренировку
+System -> DB: Проверить абонемент
+DB --> System: Абонемент активен
+System -> Coach: Отправить уведомление
+Coach --> System: Подтверждение
+System --> Клиент: Запись подтверждена
+@enduml
